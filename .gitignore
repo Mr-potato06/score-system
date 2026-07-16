@@ -1,0 +1,26 @@
+# 编译产物
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+*.pyo
+
+# 可执行文件（太大，不传 git）
+赋分系统
+
+# 虚拟环境
+venv/
+.venv/
+
+# 测试数据
+input.xlsx
+*.xlsx
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
