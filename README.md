@@ -10,13 +10,16 @@
 
 ### 方式一：直接使用可执行文件（推荐）
 
-> ⚠️ 可执行文件仅适配 **Linux x86_64**（含银河麒麟、Ubuntu、Deepin 等国产系统），
-> **不支持 Windows / macOS**。其他系统请使用方式二从源码运行。
+从 [Releases](https://github.com/Mr-potato06/score-system/releases) 下载对应系统的版本：
 
-1. 从 [Releases](https://github.com/Mr-potato06/score-system/releases) 下载 `赋分系统`
-2. 右键 → 属性 → 权限 → 勾选"可执行"
-3. 将成绩表命名为 `input.xlsx`，和程序放同一文件夹
-4. 双击运行
+| 系统 | 文件名 |
+|------|--------|
+| **Windows** x86-64 | `赋分系统.exe` |
+| **Linux** x86-64 | `赋分系统` |
+
+**Windows：** 将成绩表命名为 `input.xlsx`，和 `赋分系统.exe` 放同一文件夹，双击运行。
+
+**Linux：** 下载后右键 → 属性 → 权限 → 勾选"可执行"，双击运行。支持银河麒麟、Ubuntu、Deepin 等国产系统。
 
 ### 方式二：从源码运行
 
