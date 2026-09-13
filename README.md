@@ -16,10 +16,13 @@
 |------|--------|
 | **Windows** x86-64 | `赋分系统.exe` （v1.0.2）|
 | **Linux** x86-64 | `赋分系统`（v1.0.0） |
+| **Linux** ARM64（银河麒麟 / 飞腾 / 鲲鹏） | `赋分系统-linux-arm64` |
 
 **Windows：** 将成绩表命名为 `input.xlsx`，和 `赋分系统.exe` 放同一文件夹，双击运行。
 
 **Linux：** 下载后右键 → 属性 → 权限 → 勾选"可执行"，双击运行。支持银河麒麟、Ubuntu、Deepin 等国产系统。
+
+> **银河麒麟 / 国产 ARM 平台请选用 `赋分系统-linux-arm64`。** 通过 `uname -m` 确认架构：输出 `aarch64` 用 ARM64 版，输出 `x86_64` 用 x86-64 版。用错架构会报 `cannot execute binary file` 或 `Exec format error`。
 
 ### 方式二：从源码运行
 
@@ -65,6 +68,29 @@ python 赋分系统.py
 | — | — | 其余 | 40 |
 
 等级划分：前 20% = A，20%-50% = B，50%-90% = C，后 10% = D
+
+## 交叉编译 ARM64 版本
+
+在 x86_64 主机上通过 QEMU + Docker 构建 aarch64 可执行文件（银河麒麟、飞腾、鲲鹏等平台）：
+
+```bash
+# 1. 注册 QEMU 多架构支持
+docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+
+# 2. 构建镜像（ARM64）
+docker build --platform linux/arm64 -t score-system-arm64 -f Dockerfile.arm64 .
+
+# 3. 导出二进制
+docker run --rm --platform linux/arm64 --entrypoint cat \
+  score-system-arm64 /app/dist/赋分系统 > 赋分系统-linux-arm64
+chmod +x 赋分系统-linux-arm64
+
+# 4. 验证架构
+file 赋分系统-linux-arm64   # 应显示 ARM aarch64
+```
+
+> 基础镜像固定为 `ubuntu:20.04`（而非更新的 Debian），使 `libpython3.8` / `libsqlite3`
+> 只依赖到 GLIBC 2.29，避免在国产系统上报 `GLIBC_2.35 not found`。
 
 ## 许可
 

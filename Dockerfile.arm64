@@ -1,0 +1,26 @@
+# 交叉构建 ARM64 (aarch64) 独立可执行文件
+#
+# 用法（在 x86_64 主机上）：
+#   docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+#   docker build --platform linux/arm64 -t score-system-arm64 -f Dockerfile.arm64 .
+#   docker run --rm --platform linux/arm64 --entrypoint cat score-system-arm64 /app/dist/赋分系统 > 赋分系统-linux-arm64
+#
+# 基础镜像选 ubuntu:20.04 而非更新的 Debian，是为了让 libpython/libsqlite3
+# 链接到较低版本的 GLIBC（2.29），从而兼容银河麒麟等国产系统。
+
+FROM --platform=linux/arm64 ubuntu:20.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update -qq && \
+    apt-get install -y -qq python3 python3-pip binutils && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --upgrade pip --quiet && \
+    pip3 install pandas numpy openpyxl pyinstaller \
+    -i https://pypi.tuna.tsinghua.edu.cn/simple --quiet
+
+WORKDIR /app
+COPY 赋分系统.py .
+
+RUN pyinstaller -F --noupx --clean --noconfirm 赋分系统.py

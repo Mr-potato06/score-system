@@ -1,0 +1,10 @@
+.git
+赋分系统.exe
+赋分系统-linux-arm64
+*.exe
+dist/
+build/
+*.spec
+Dockerfile*
+.dockerignore
+.tmpcheck/
